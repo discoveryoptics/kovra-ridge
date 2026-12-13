@@ -4,7 +4,7 @@ import unicodedata
 from shapely import affinity
 
 from .geometry import Pen, arc, ext_both
-from .glyphs import comma_shape, wave
+from .glyphs import comma_shape, sine
 from .metrics import H, X
 
 ABOVE = {0x300: "grave", 0x301: "acute", 0x302: "circumflex", 0x303: "tilde", 0x304: "macron",
@@ -57,7 +57,7 @@ def draw_mark(W, name, cap=False):
         p.line(arc(0, h, rx, ry, 180, 360, n=2.6), clip=(-300, 0, 300, h))
         return _norm(p.geom())
     if name == "tilde":
-        wave(p, -125 - gw * 0.4, 250 + gw * 0.8, 0, amp=38 * k, t=p.t)
+        sine(p, -125 - gw * 0.4, 250 + gw * 0.8, 0, amp=38 * k, t=p.t)
         return _norm(p.geom())
     if name == "macron":
         p.line([(-120 - gw * 0.3, 0), (120 + gw * 0.3, 0)])

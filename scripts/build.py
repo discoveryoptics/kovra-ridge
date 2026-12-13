@@ -20,7 +20,8 @@ from shapely.geometry.polygon import orient  # noqa: E402
 from kovra_ridge import marks as M  # noqa: E402
 from kovra_ridge.features import build_fea  # noqa: E402
 from kovra_ridge.geometry import Pen  # noqa: E402
-from kovra_ridge.glyphs import FIG_W, GLYPHS  # noqa: E402
+from kovra_ridge import geometry as G  # noqa: E402
+from kovra_ridge.glyphs import FIG_W, GLYPHS, TILT_CUT, TILTS  # noqa: E402
 from kovra_ridge.metrics import ASC, DESC, H, UPM, WEIGHTS, X  # noqa: E402
 
 FAMILY = "Kovra Ridge"
@@ -32,6 +33,11 @@ LICENSE = ("This Font Software is licensed under the SIL Open Font License, Vers
 LICENSE_URL = "https://openfontlicense.org"
 
 TYPO_ASC, TYPO_DESC = 950, -250
+
+# hooks used by scripts/build_worn.py to derive the scratched family
+PS_PREFIX = "KovraRidge"
+HOOK_EXTRA = None   # fn(W, order, outlines) -> appends extra (unencoded) glyphs
+HOOK_POST = None    # fn(W, font, order, outlines) -> adds tables before saving
 
 
 # ---------------------------------------------------------------------------
@@ -86,7 +92,13 @@ def draw_base(W, ch, cache):
     spec = GLYPHS[ch]
     w = spec["w"] + W.grow(spec["k"]) if spec["w"] else 0
     p = Pen(W)
-    spec["fn"](p, w)
+    tl = TILTS.get(ch)
+    if tl:
+        G.TILT = dict(quad=tl[0], y=tl[1], cut=TILT_CUT)
+    try:
+        spec["fn"](p, w)
+    finally:
+        G.TILT = None
     g = p.geom()
     b = g.bounds if not g.is_empty else (0, 0, 0, 0)
     if spec["tab"]:
@@ -156,10 +168,13 @@ def draw_char(W, ch, cache):
             base = "ı"
         if base == "j" and has_above:
             base = "ȷ"
+        is_cap = base.isupper()
+        if base in ("o", "O"):          # reticle only on the plain English o/O
+            base += ".plain"
         if base not in GLYPHS:
             return None
         d = draw_base(W, base, cache)
-        g = M.compose(W, base, mks, d.geom, d.anchors, base.isupper())
+        g = M.compose(W, base, mks, d.geom, d.anchors, is_cap)
         return affinity.translate(g, d.shift, 0), d.advance
     return None
 
@@ -267,6 +282,8 @@ def build_weight(W, outdir, formats):
             base_of[ch] = dec[0]
     if missing:
         print("  missing:", ", ".join(missing))
+    if HOOK_EXTRA:
+        HOOK_EXTRA(W, order, outlines)
 
     fea = build_fea(char_to_glyph, base_of)
     results = {}
@@ -336,6 +353,8 @@ def build_weight(W, outdir, formats):
                 ymin = min(ymin, g.bounds[1])
         os2.usWinAscent = int(round(ymax)) + 10
         os2.usWinDescent = int(round(-ymin)) + 10
+        if HOOK_POST:
+            HOOK_POST(W, font, order, outlines)
         stem = psname(W)
         if fmt == "ttf":
             path = os.path.join(outdir, "ttf", stem + ".ttf")
@@ -351,7 +370,7 @@ def build_weight(W, outdir, formats):
 
 
 def psname(W):
-    return "KovraRidge-" + W.name
+    return PS_PREFIX + "-" + W.name
 
 
 def full_name(W):

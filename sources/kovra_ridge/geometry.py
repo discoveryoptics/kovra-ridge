@@ -13,7 +13,26 @@ from shapely.geometry import LinearRing, LineString, Polygon, box
 from shapely.ops import unary_union
 
 CONTRAST = 1.16   # vertical stem / horizontal stroke ratio
-SQ = 3.0          # superellipse exponent: 2 = ellipse, higher = squarer
+SQ = 4.2          # superellipse exponent: 2 = ellipse, higher = squarer
+
+
+# Signature arc ("rising" / "falling"), set by the build while one base glyph is drawn:
+# dict(quad="tl"|"tr"|"bl"|"br", y=height of the targeted curve's top/bottom edge,
+#      cut=chamfer level, see chamfer()).
+# One corner of the glyph's outer curves is cut with a straight line. The arc extremes
+# (top, bottom, sides) are untouched, so x-height, cap height and baseline never move.
+TILT = None
+
+
+def _tilt_quad(cy, ry):
+    """The quadrant to cut, if this arc is the one the glyph's TILT targets: the arc's
+    top edge (for tl/tr) or bottom edge (for bl/br) must lie at the target height."""
+    T = TILT
+    if not T:
+        return None
+    q, y = T["quad"], T["y"]
+    edge = cy + ry if q in ("tl", "tr") else cy - ry
+    return q if abs(edge - y) <= 75 else None
 
 
 def se_point(cx, cy, rx, ry, ang, n=SQ):
@@ -27,7 +46,37 @@ def se_point(cx, cy, rx, ry, ang, n=SQ):
 def arc(cx, cy, rx, ry, a0, a1, n=SQ, step=2.0):
     """Superellipse arc from angle a0 to a1 (degrees, either direction)."""
     k = max(2, int(abs(a1 - a0) / step))
-    return [se_point(cx, cy, rx, ry, a0 + (a1 - a0) * i / k, n) for i in range(k + 1)]
+    pts = [se_point(cx, cy, rx, ry, a0 + (a1 - a0) * i / k, n) for i in range(k + 1)]
+    q = _tilt_quad(cy, ry)
+    return chamfer(pts, cx, cy, rx, ry, q, TILT["cut"]) if q else pts
+
+
+QSIGN = {"tr": (1, 1), "tl": (-1, 1), "bl": (-1, -1), "br": (1, -1)}
+
+
+def chamfer(pts, cx, cy, rx, ry, q, cut):
+    """Cut the quadrant's corner with a straight line u + v = cut, where u, v are the
+    normalised distances from the centre (cut 1.0 = full diagonal between the extremes,
+    1.5 = half-size cut, 2.0 = no cut). Extremes are untouched for cut >= 1."""
+    sx, sy = QSIGN[q]
+
+    def uv(p):
+        u, v = (p[0] - cx) * sx / rx, (p[1] - cy) * sy / ry
+        return u, v, (u > 0 and v > 0 and u + v > cut)
+
+    out = []
+    for i, p in enumerate(pts):
+        u, v, outside = uv(p)
+        if i:
+            pu, pv, pout = uv(pts[i - 1])
+            if outside != pout:           # crossing the cut line: add the intersection
+                f0, f1 = pu + pv - cut, u + v - cut
+                tt = f0 / (f0 - f1) if f0 != f1 else 0
+                a, b = pts[i - 1], p
+                out.append((a[0] + (b[0] - a[0]) * tt, a[1] + (b[1] - a[1]) * tt))
+        if not outside:
+            out.append(p)
+    return out
 
 
 def dedupe(pts, eps=0.01):
@@ -99,14 +148,14 @@ class Pen:
             g = g.intersection(box(*clip))
         return g
 
-    def line(self, pts, clip=None, t=None, limit=10.0, cap="flat"):
+    def line(self, pts, clip=None, t=None, limit=10.0, cap="flat", tilt=True):
         pts = dedupe(pts)
         if len(pts) < 2:
             return
         g = stroke_geom(LineString(pts), self.t if t is None else t, cap=cap, limit=limit)
         self.parts.append(self._clip(g, clip))
 
-    def ring(self, pts, clip=None, t=None, limit=10.0):
+    def ring(self, pts, clip=None, t=None, limit=10.0, tilt=True):
         pts = dedupe(pts)
         if abs(pts[0][0] - pts[-1][0]) < 0.01 and abs(pts[0][1] - pts[-1][1]) < 0.01:
             pts = pts[:-1]
@@ -131,9 +180,9 @@ class Pen:
         h2 = t / CONTRAST / 2.0
         return ((x0 + x1) / 2.0, (y0 + y1) / 2.0, (x1 - x0) / 2.0 - t / 2.0, (y1 - y0) / 2.0 - h2)
 
-    def oval(self, x0, y0, x1, y1, n=SQ, t=None):
+    def oval(self, x0, y0, x1, y1, n=SQ, t=None, tilt=True):
         cx, cy, rx, ry = self.ell(x0, y0, x1, y1, t)
-        self.ring(arc(cx, cy, rx, ry, 0, 360, n), t=t)
+        self.ring(arc(cx, cy, rx, ry, 0, 360, n), t=t, tilt=tilt)
 
     def dot(self, cx, y0, size=None):
         d = self.W.dot if size is None else size

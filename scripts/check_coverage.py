@@ -18,7 +18,7 @@ SHOPIFY = "$€£¥₫₱฿¢%#&@*+−×÷=±<>°·•…–—‘’“”‚�
 BASIC = "".join(chr(c) for c in range(0x20, 0x7F))
 
 ok = True
-for path in sorted(glob.glob(os.path.join(ROOT, "fonts", "*", "*.*"))):
+for path in sorted(glob.glob(os.path.join(ROOT, "fonts", "**", "*.*"), recursive=True)):
     cmap = TTFont(path).getBestCmap()
     probs = []
     for name, extra in list(LANGS.items()) + [("Shopify symbols", SHOPIFY), ("ASCII", BASIC)]:

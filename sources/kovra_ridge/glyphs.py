@@ -45,7 +45,7 @@ def stem(p, x, y0, y1, cut=None):
     from .geometry import Pen
     from shapely.geometry import Polygon
     q = Pen(p.W, p.t)
-    q.line([(x, y0), (x, y1)])
+    q.line([(x, y0), (x, y1)], tilt=False)
     drop = p.t * 0.55 + 14
     keep = Polygon([(x - 400, y0 - 400), (x + 400, y0 - 400),
                     (x + 400, y1 + drop * 400 / p.t), (x - 400, y1 - drop * 400 / p.t - drop)])
@@ -258,10 +258,34 @@ def _N(p, w):
     p.line(ext_both(pts, 80), clip=(0, 0, w, H), t=tn)
 
 
-@glyph("O", 650, "R", "R")
+def scope(p, d, reticle=True):
+    """o / O: concentric true circles (outer and counter both perfectly round) and,
+    for the plain English o/O only, a fine crosshair reticle across the counter."""
+    from shapely.geometry import Point
+    R = d / 2
+    r = R - p.t * 0.96
+    c = Point(R, R)
+    p.add(c.buffer(R, quad_segs=90).difference(c.buffer(r, quad_segs=90)))
+    if not reticle:
+        return
+    tr = p.t * 0.11 + 5          # hairline reticle
+    p.fill([(R - r - 2, R - tr / 2), (R + r + 2, R - tr / 2), (R + r + 2, R + tr / 2), (R - r - 2, R + tr / 2)])
+    p.fill([(R - tr / 2, R - r - 2), (R + tr / 2, R - r - 2), (R + tr / 2, R + r + 2), (R - tr / 2, R + r + 2)])
+
+
+@glyph("O", 700, "R", "R")
 def _O(p, w):
-    bowl_ring(p, 0, 0, w, H)
-    p.anchors["horn"] = (w - p.t * 0.55, H - H * 0.10)
+    scope(p, H)
+    p.anchors["horn"] = (H * 0.86, H * 0.84)
+
+
+def _O_plain(p, w):
+    scope(p, H, reticle=False)
+    p.anchors["horn"] = (H * 0.86, H * 0.84)
+
+
+# accented / other-language O and o: plain ring, no reticle
+GLYPHS["O.plain"] = dict(fn=_O_plain, w=700, l="R", r="R", k=1.0, tab=False)
 
 
 @glyph("P", 550, "S", "R")
@@ -492,10 +516,18 @@ def _n(p, w):
     shoulder(p, p.t2, w - p.t2, X)
 
 
-@glyph("o", 525, "R", "R")
+@glyph("o", 520, "R", "R")
 def _o(p, w):
-    bowl_ring(p, 0, 0, w, X)
-    p.anchors["horn"] = (w - p.t * 0.55, X - X * 0.10)
+    scope(p, X)
+    p.anchors["horn"] = (X * 0.86, X * 0.84)
+
+
+def _o_plain(p, w):
+    scope(p, X, reticle=False)
+    p.anchors["horn"] = (X * 0.86, X * 0.84)
+
+
+GLYPHS["o.plain"] = dict(fn=_o_plain, w=520, l="R", r="R", k=1.0, tab=False)
 
 
 @glyph("p", 530, "S", "R")
@@ -595,7 +627,13 @@ def fig(ch):
 
 @fig("0")
 def _0(p, w):
-    bowl_ring(p, 0, 0, w, H, n=3.2)
+    from shapely.geometry import Polygon as _P
+    bowl_ring(p, 0, 0, w, H, n=SQ + 0.2)
+    outer = _P(p.geom().exterior)
+    from .geometry import Pen
+    q = Pen(p.W, p.t * 0.72)
+    q.line([(w * 0.86, H * 0.90), (w * 0.14, H * 0.10)])     # slash: top right to bottom left
+    p.add(q.geom().intersection(outer))
 
 
 @fig("1")
@@ -708,16 +746,18 @@ def _germandbls(p, w):
     p.line([(cxu - 30, ym)] + arc(cxl, h2 + ryl, w - t2 - cxl, ryl, 90, -150))
 
 
-@glyph("ẞ", 590, "S", "R")
+@glyph("ẞ", 600, "S", "R")
 def _Germandbls(p, w):
     t2, h2 = p.t2, p.h2
-    xl = t2
-    stem(p, xl, 0, H - h2)
-    hw = p.hw(w * 0.4, H * 0.3)
-    p.line([(xl, H - h2), (w - t2 - 20, H - h2), (w * 0.42, H * 0.56), (w * 0.52, H * 0.56)], limit=20)
-    ry = (H * 0.56 - h2) / 2
-    cx = w * 0.52
-    p.line([(w * 0.45, H * 0.56)] + arc(cx, h2 + ry, w - t2 - cx, ry, 90, -150))
+    xl, xr = t2, w - t2
+    yt = H - h2
+    ym = H * 0.56
+    xd = w * 0.36                      # where the diagonal lands
+    stem(p, xl, 0, yt)
+    p.line([(xl, yt), (xr, yt), (xd, ym)], clip=(0, 0, w, H), limit=20)
+    cx = w * 0.54
+    ry = (ym - h2) / 2
+    p.line([(xd, ym), (cx, ym)] + arc(cx, h2 + ry, xr - cx, ry, 90, -128))
 
 
 @glyph("æ", 800, "R", "R", k=2)
@@ -769,15 +809,17 @@ def _OE(p, w):
     p.line([(xe + t2, h2), (w, h2)])
 
 
-@glyph("Ø", 650, "R", "R")
+@glyph("Ø", 660, "R", "R")
 def _Oslash(p, w):
-    bowl_ring(p, 0, 0, w, H)
+    w = H
+    scope(p, H, reticle=False)
     p.line(ext_both([(w * 0.08, -30), (w * 0.92, H + 30)], 0), t=p.t * 0.9)
 
 
-@glyph("ø", 525, "R", "R")
+@glyph("ø", 540, "R", "R")
 def _oslash(p, w):
-    bowl_ring(p, 0, 0, w, X)
+    w = X
+    scope(p, X, reticle=False)
     p.line([(w * 0.06, -30), (w * 0.94, X + 30)], t=p.t * 0.9)
 
 
@@ -1239,19 +1281,20 @@ def _perthousand(p, w):
     p.add(q.geom())
 
 
-@glyph("&", 660, "R", "D")
+@glyph("&", 680, "R", "D")
 def _ampersand(p, w):
     t2, h2 = p.t2, p.h2
     # upper loop
-    ux0, ux1 = w * 0.10, w * 0.62
-    uy0 = H * 0.55
+    g = p.t - 96
+    ux0, ux1, uy0 = w * 0.08 - g * 0.2, w * 0.64 + g * 0.5, H * 0.50 - g * 0.55
     p.oval(ux0, uy0, ux1, H)
-    # lower bowl hanging from the loop's lower left
-    cx, cy, rx, ry = p.ell(0, 0, w * 0.86, H * 0.62)
-    p.line(arc(cx, cy, rx, ry, 118, 352))
-    # diagonal leg from the loop to the baseline
-    hw = p.hw(w * 0.5, uy0)
-    p.line(ext_both([(ux1 - t2 - 30, uy0 + h2), (w - hw, 0)], 0, 60), clip=(0, 0, w, H))
+    # lower bowl grows out of the loop's left side, ends low on the right
+    cx, cy, rx, ry = p.ell(0, 0, w * 0.80, H * 0.60)
+    p.line(arc(cx, cy, rx, ry, 128, 342))
+    # diagonal leg from the loop's lower right to the baseline
+    x0, y0 = ux1 - t2 - w * 0.05, uy0 + h2
+    hw = p.hw(w - x0, y0)
+    p.line(ext_both([(x0, y0), (w - hw, 0)], 30, 60), clip=(0, 0, w, H))
 
 
 @glyph("*", 420, "P", "P")
@@ -1347,24 +1390,27 @@ def _greaterequal(p, w):
 
 
 def wave(p, x0, w, yc, amp=55, t=None):
-    pts = []
-    k = 24
-    for i in range(k + 1):
-        x = x0 + w * i / k
-        y = yc + amp * math.sin(math.pi * 2 * i / k + math.pi) * 1.0
-        pts.append((x, y))
+    """two elliptical half-waves, ends cut on the slope."""
+    rx = w / 4
+    pts = arc(x0 + rx, yc, rx, amp, 155, 0, n=2.0) + arc(x0 + 3 * rx, yc, rx, amp, 180, 335, n=2.0)
     p.line(pts, t=t)
+
+
+def sine(p, x0, w, yc, amp=55, t=None):
+    """smooth sine, used for the tilde accent."""
+    k = 24
+    p.line([(x0 + w * i / k, yc - amp * math.sin(math.pi * 2 * i / k)) for i in range(k + 1)], t=t)
 
 
 @glyph("~", 520, "P", "P")
 def _asciitilde(p, w):
-    wave(p, 0, w, MATH)
+    wave(p, 0, w, MATH, amp=70, t=p.t * 0.92)
 
 
 @glyph("≈", 520, "P", "P")
 def _approxequal(p, w):
-    wave(p, 0, w, MATH + 90)
-    wave(p, 0, w, MATH - 90)
+    wave(p, 0, w, MATH + 100, amp=54, t=p.t * 0.92)
+    wave(p, 0, w, MATH - 100, amp=54, t=p.t * 0.92)
 
 
 @glyph("¬", 520, "P", "P")
@@ -1405,20 +1451,21 @@ def _ellipsis(p, w):
         p.dot(d / 2 + i * g, 0)
 
 
-@glyph("§", 470, "R", "R")
+@glyph("§", 460, "R", "R")
 def _section(p, w):
-    t2, h2 = p.t2, p.h2
+    """top hook + middle ring + bottom hook, sharing strokes; dips below baseline."""
+    t2, h2, th = p.t2, p.h2, p.th
+    bot = -110
+    seg = (H - bot + 2 * th) / 3
     cx = w / 2
-    cyt = H * 0.79
-    ry = H - h2 - cyt
+    ry = seg / 2 - h2
     from .geometry import Pen
     q = Pen(p.W, p.t)
-    q.line(arc(cx, cyt, w / 2 - t2, ry, 25, 270))
-    top = q.geom()
-    p.add(top)
-    p.add(rot180(top, w / 2, H / 2))
-    ring_top = cyt - ry + h2
-    p.oval(0, H - ring_top, w, ring_top)
+    q.line(arc(cx, H - seg / 2, w / 2 - t2 - w * 0.02, ry, 28, 270))
+    hook = q.geom()
+    p.add(hook)
+    p.add(rot180(hook, cx, (H + bot) / 2))
+    p.oval(0, H - 2 * seg + th, w, H - seg + th)
 
 
 @glyph("¶", 520, "R", "S")
@@ -1450,7 +1497,7 @@ def _copyright(p, w):
     t = p.t * 0.80
     from .geometry import Pen
     q = Pen(p.W, t)
-    q.oval(0, -20, w, H + 20, n=3.2)
+    q.oval(0, -20, w, H + 20, n=SQ + 0.2)
     inner = Pen(p.W, t)
     C_shape(inner, w * 0.44, H * 0.48, 40, 320)
     q.add(affinity.translate(inner.geom(), w * 0.28, H * 0.26))
@@ -1463,7 +1510,7 @@ def _registered(p, w):
     from .geometry import Pen
     q = Pen(p.W, p.t * 0.85 / s)
     ww = w / s
-    q.oval(0, -20, ww, H + 20, n=3.2)
+    q.oval(0, -20, ww, H + 20, n=SQ + 0.2)
     inner = Pen(p.W, q.t)
     _R(inner, ww * 0.40)
     q.add(affinity.translate(affinity.scale(inner.geom(), 0.50, 0.50, origin=(0, 0)), ww * 0.33, H * 0.25))
@@ -1744,4 +1791,26 @@ def ordinal(base):
 
 
 GLYPHS["ª"] = dict(fn=ordinal("a"), w=0, l="P", r="P", k=1.0, tab=False)
-GLYPHS["º"] = dict(fn=ordinal("o"), w=0, l="P", r="P", k=1.0, tab=False)
+GLYPHS["º"] = dict(fn=ordinal("o.plain"), w=0, l="P", r="P", k=1.0, tab=False)
+
+
+# ---------------------------------------------------------------------------
+# signature arcs: every curved letter gets exactly one long sloping corner.
+#   rising  = contour climbs left->right: "tl" (left side up to the top line) or
+#             "br" (bottom line up to the right side)
+#   falling = contour descends left->right: "tr" (top line down to the right side) or
+#             "bl" (left side down to the bottom line)
+# Only the corner's shape changes; tops and bottoms stay on x-height / cap height /
+# baseline. Value: (quadrant, height of the targeted curve's top or bottom edge).
+# ---------------------------------------------------------------------------
+TILTS = {
+    "h": ("tr", X), "n": ("tr", X),     # right side: shoulder into the right stem
+    "u": ("bl", 0), "d": ("bl", 0),     # lower left: bowl down to the baseline
+    "g": ("bl", 0),                     # middle left: bowl's lower-left (mid-height of the whole g)
+    "p": ("tr", X),                     # upper right of the bowl
+    "a": ("tr", X), "D": ("tr", H),     # upper right
+    "b": ("tr", X),                     # middle right: bowl's upper-right (mid-height of the whole b)
+    "5": ("tr", H * 0.585),             # middle right: top-right of the bowl
+    "6": ("tr", H * 0.60),              # middle right: top-right of the lower bowl
+}
+TILT_CUT = 1.5  # straight corner cut ("直弧线"): 1.0 = full diagonal, 1.5 = half of that
