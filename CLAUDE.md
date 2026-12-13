@@ -26,4 +26,5 @@
 ## 工作流
 - 所有字形由代码生成，改设计只改 `sources/kovra_ridge/*.py`，不要手改 `fonts/` 下的产物。
 - 构建：`.venv/bin/python scripts/build.py`（同时生成根目录 `index.html` 字体样张），再运行 `scripts/build_worn.py` 生成 `fonts/worn/`。
+- README 图片（GitHub 项目主页展示字体）由 `scripts/readme_images.py` 生成到 `docs/images/`；GitHub 不允许 README 加载自定义字体，所以用 Kovra Ridge 渲染的图片呈现。字形改动后要重新生成。
 - 每次构建后运行 `scripts/check_coverage.py`（覆盖率门禁）和 `scripts/check_alignment.py`（水平面对齐门禁），并用 `scripts/proof.py` / `scripts/zoom.py` 出图目检。

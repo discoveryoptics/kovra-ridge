@@ -294,7 +294,7 @@ def _P(p, w):
     xl, xr, yt = t2, w - t2, H - h2
     ym = H * 0.43
     cx = xl + (xr - xl) * 0.45
-    stem(p, xl, 0, yt)
+    stem(p, xl, 0, H)
     p.line([(xl, yt), (cx, yt)] + arc(cx, (yt + ym) / 2, xr - cx, (yt - ym) / 2, 90, -90) + [(xl, ym)])
 
 
@@ -311,7 +311,7 @@ def _R(p, w):
     xr = w - w * 0.05 - t2
     ym = H * 0.45
     cx = xl + (xr - xl) * 0.45
-    stem(p, xl, 0, yt)
+    stem(p, xl, 0, H)
     p.line([(xl, yt), (cx, yt)] + arc(cx, (yt + ym) / 2, xr - cx, (yt - ym) / 2, 90, -90) + [(xl, ym)])
     xs = xl + (xr - xl) * 0.42
     xe = w - p.hw(w - xs, ym)
@@ -753,7 +753,7 @@ def _Germandbls(p, w):
     yt = H - h2
     ym = H * 0.56
     xd = w * 0.36                      # where the diagonal lands
-    stem(p, xl, 0, yt)
+    stem(p, xl, 0, H)
     p.line([(xl, yt), (xr, yt), (xd, ym)], clip=(0, 0, w, H), limit=20)
     cx = w * 0.54
     ry = (ym - h2) / 2

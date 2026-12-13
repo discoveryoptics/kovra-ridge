@@ -1,12 +1,14 @@
+<img src="docs/images/banner.png" alt="Kovra Ridge: rugged outdoor sans for Latin, European languages and Vietnamese" width="100%">
+
 # Kovra Ridge
 
 A rugged outdoor sans-serif for DiscoveryOpt. It has machined, squared curves, a scope-reticle O, straight-cut corners (h n u d g p a b D 5 6), a slashed zero, chisel-cut terminals, a flat-topped A and square dots. Every ascender carries a slanted **ridge cut**. It is designed to replace Kovra in the DiscoveryOpt VI.
 
 户外、硬朗、野性风格的无衬线字体，覆盖英文、欧洲语言与越南语等东南亚罗马化文字，用于取代 VI 中现有的 Kovra 字体。
 
-![Kovra Ridge Regular proof](proofs/proof-Regular.png)
-
 ## Weights
+
+<img src="docs/images/weights.png" alt="Light, Regular, Medium and Bold set in Kovra Ridge" width="100%">
 
 | Style   | `font-weight` | Files |
 |---------|---------------|-------|
@@ -18,6 +20,8 @@ A rugged outdoor sans-serif for DiscoveryOpt. It has machined, squared curves, a
 These match the Kovra weights in VI v0.7.8. Figures are tabular by default, so prices and spec readouts line up in columns.
 
 ## Signature details
+
+<img src="docs/images/details.png" alt="Scope o and O, slashed zero, straight-cut corners and ridge-cut ascenders" width="100%">
 
 - **Ridge cut:** ascender tops (b d h k l t…) are cut on a slant.
 - **Straight signature corners:** some characters have one curved corner cut by a short straight line, half the full diagonal, and their accented forms follow:
@@ -33,6 +37,8 @@ These match the Kovra weights in VI v0.7.8. Figures are tabular by default, so p
 
 ## Kovra Ridge Worn
 
+<img src="docs/images/worn.png" alt="SEE BEYOND set in Kovra Ridge Worn Bold with battle-worn scratches" width="100%">
+
 Kovra Ridge Worn is Medium and Bold with battle-worn scratches cut into the letters. It is for headlines and posters at 48 px and up.
 
 Each glyph gets its own damage from a fixed seed:
@@ -45,6 +51,8 @@ Each glyph gets its own damage from a fixed seed:
 Scratches are clipped to an inset of the outline, so no stroke is ever cut through and the silhouette stays legible. Files are in `fonts/worn/` (OTF, TTF and WOFF2), with family name `Kovra Ridge Worn`.
 
 ## Coverage
+
+<img src="docs/images/languages.png" alt="Sample lines in English, Polish, German, French, Romanian, Spanish, Swedish, Danish and Vietnamese, plus shop prices" width="100%">
 
 - **Latin:** Basic Latin, Latin-1, Latin Extended-A, plus Ș ș Ț ț, ẞ, Ơ ơ Ư ư and every Vietnamese letter (U+1EA0–1EF9).
 - **Languages checked:** English, Polish, German, French, Dutch, Romanian, Italian, Spanish, Swedish, Danish, Vietnamese, Indonesian, Malay and Filipino.
@@ -73,6 +81,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/check_alignment.py  # tops/bottoms on x-height, cap height, baseline
 .venv/bin/python scripts/proof.py            # proofs/proof-<Weight>.png
 .venv/bin/python scripts/zoom.py out.png "text"   # large close-up in every weight
+.venv/bin/python scripts/readme_images.py    # docs/images/*.png for this README
 ```
 
 | Path | Contents |
