@@ -1812,5 +1812,7 @@ TILTS = {
     "b": ("tr", X),                     # middle right: bowl's upper-right (mid-height of the whole b)
     "5": ("tr", H * 0.585),             # middle right: top-right of the bowl
     "6": ("tr", H * 0.60),              # middle right: top-right of the lower bowl
-}
+    "e": ("tr", X),                     # upper right: top arc down toward the bar
+    "9": ("bl", 0),                     # upper right of 9's bowl: 9 is 6 turned 180 degrees,
+}                                       # so the cut is made on the bowl's lower-left first
 TILT_CUT = 1.5  # straight corner cut ("直弧线"): 1.0 = full diagonal, 1.5 = half of that

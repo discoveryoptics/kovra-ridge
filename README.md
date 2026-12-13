@@ -2,7 +2,7 @@
 
 # Kovra Ridge
 
-A rugged outdoor sans-serif for DiscoveryOpt. It has machined, squared curves, a scope-reticle O, straight-cut corners (h n u d g p a b D 5 6), a slashed zero, chisel-cut terminals, a flat-topped A and square dots. Every ascender carries a slanted **ridge cut**. It is designed to replace Kovra in the DiscoveryOpt VI.
+A rugged outdoor sans-serif for DiscoveryOpt. It has machined, squared curves, a scope-reticle O, straight-cut corners (h n u d g p a b e D 5 6 9), a slashed zero, chisel-cut terminals, a flat-topped A and square dots. Every ascender carries a slanted **ridge cut**. It is designed to replace Kovra in the DiscoveryOpt VI.
 
 户外、硬朗、野性风格的无衬线字体，覆盖英文、欧洲语言与越南语等东南亚罗马化文字，用于取代 VI 中现有的 Kovra 字体。
 
@@ -28,7 +28,7 @@ These match the Kovra weights in VI v0.7.8. Figures are tabular by default, so p
   - h and n on the right side;
   - u and d on the lower left;
   - g on the middle left (its bowl's lower-left corner);
-  - p, a and D on the upper right;
+  - p, a, D, e and 9 on the upper right;
   - b, 5 and 6 on the middle right (the bowl's upper-right corner).
 
   Every other character keeps normal curves. Tops and bottoms stay exactly on the x-height, cap height and baseline, and `scripts/check_alignment.py` checks this.
@@ -46,7 +46,7 @@ Each glyph gets its own damage from a fixed seed:
 - at most **3 scratches** per character, and only 1 on small glyphs;
 - the scratches run **mostly vertical**, each glyph leaning its blow a little left or right;
 - the first is a long gouge and the others are short nicks, each turning slightly to follow its stroke;
-- there are 0–2 small chipped edges.
+- a very few speckles (0–3 tiny pits) and 0–2 small chipped edges.
 
 Scratches are clipped to an inset of the outline, so no stroke is ever cut through and the silhouette stays legible. Files are in `fonts/worn/` (OTF, TTF and WOFF2), with family name `Kovra Ridge Worn`.
 

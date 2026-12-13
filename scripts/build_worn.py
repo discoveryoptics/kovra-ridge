@@ -7,6 +7,7 @@ weight, so every build is identical:
     leans its blow a little left or right of vertical;
   - the first is a long gouge, the others short nicks; centres are spread apart;
   - each scratch turns (up to 24 degrees) to fit the stroke it sits on;
+  - a very few speckles (0-3 small irregular pits) inside the strokes;
   - scratches are clipped to an inset of the outline, so no stroke is ever cut
     through and the silhouette stays intact; small chips are knocked out of the edges.
 """
@@ -100,6 +101,22 @@ def scratch_glyph(geom, W, seed):
         scr = unary_union(cuts).intersection(interior) if cuts else None
         if scr is not None and not scr.is_empty:
             geom = geom.difference(scr)
+    # speckles: a very few small pits inside the strokes
+    if not interior.is_empty and interior.area > t * t * 0.6:
+        for _ in range(rng.choice((0, 0, 1, 1, 2, 3))):
+            for _try in range(40):
+                c = Point(rng.uniform(minx, maxx), rng.uniform(miny, maxy))
+                if interior.contains(c):
+                    break
+            else:
+                continue
+            r = rng.uniform(0.025, 0.045) * t
+            k = rng.randint(5, 7)
+            a0 = rng.uniform(0, math.pi)
+            pit = Polygon([(c.x + math.cos(a0 + 2 * math.pi * i / k) * r * rng.uniform(0.6, 1.25),
+                            c.y + math.sin(a0 + 2 * math.pi * i / k) * r * rng.uniform(0.6, 1.25))
+                           for i in range(k)]).buffer(0)
+            geom = geom.difference(pit.intersection(interior))
     # edge chips
     if geom.area > t * t * 1.0:
         ring = geom.boundary
