@@ -16,7 +16,7 @@
 - 字重与旧 Kovra 一致：Light 300 / Regular 400 / Medium 500 / Bold 700；数字默认等宽（tabular）。
 - 度量：UPM 1000，大写高 700，x 高 520，升部 750，降部 −200；typo 950/−250（USE_TYPO_METRICS），win 值按全部字形实际范围计算，避免越南语叠加符号被裁切。
 - 语言：en pl de fr nl ro it es sv da（discoveryopt.eu 语言选择器）+ vi id ms tl。
-- 许可证：SIL OFL 1.1（旧 Kovra 为 MIT，如需统一需另行决定）。
+- 许可证：SIL OFL 1.1（已确认，2026-12-13；旧 Kovra 为 MIT，Kovra Ridge 不沿用）。
 
 ## 工作流
 - 所有字形由代码生成，改设计只改 `sources/kovra_ridge/*.py`，不要手改 `fonts/` 下的产物。
