@@ -1,0 +1,24 @@
+# Kovra Ridge 字体
+
+生成一款全新的具有户外、硬朗、野性风格的英文+欧洲（部分国家）+东南亚罗马化文字字体
+
+## 特性
+- 支持 Shopify DTC 网站用到的符号；
+- 支持 https://discoveryopt.eu 目前覆盖的欧洲国家语言文字；
+- 适配 https://growth-hacker.discoveryopt.com/vi/ 规范中的使用场景，用于取代VI中现有的Kovra字体；
+
+## 开源
+- 开源到 https://github.com/discoveryoptics/kovra-ridge 项目；
+- GitHub SSH 密钥在 `.github-keys/` 目录下，请将此目录加入 git ignore 列表；
+
+## 设计决策（v0.100，2026-12-13）
+- 字形：方圆（superellipse n=3）曲线 + 斜切笔画末端 + 平顶 A + 方形点；签名细节为升部顶端的斜向“山脊切口”（ridge cut）。避开 VI 禁止的战术/军事感。
+- 字重与旧 Kovra 一致：Light 300 / Regular 400 / Medium 500 / Bold 700；数字默认等宽（tabular）。
+- 度量：UPM 1000，大写高 700，x 高 520，升部 750，降部 −200；typo 950/−250（USE_TYPO_METRICS），win 值按全部字形实际范围计算，避免越南语叠加符号被裁切。
+- 语言：en pl de fr nl ro it es sv da（discoveryopt.eu 语言选择器）+ vi id ms tl。
+- 许可证：SIL OFL 1.1（旧 Kovra 为 MIT，如需统一需另行决定）。
+
+## 工作流
+- 所有字形由代码生成，改设计只改 `sources/kovra_ridge/*.py`，不要手改 `fonts/` 下的产物。
+- 构建：`.venv/bin/python scripts/build.py`（同时生成根目录 `index.html` 字体样张）。
+- 每次构建后运行 `scripts/check_coverage.py`（覆盖率门禁），并用 `scripts/proof.py` / `scripts/zoom.py` 出图目检。

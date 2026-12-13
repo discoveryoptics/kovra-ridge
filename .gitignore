@@ -1,0 +1,11 @@
+# GitHub SSH 密钥，切勿提交
+.github-keys/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# scratch close-ups from scripts/zoom.py
+proofs/zoom*.png

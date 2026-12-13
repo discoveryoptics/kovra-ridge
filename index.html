@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kovra Ridge specimen</title>
+<meta name="claude:search" content="Type specimen for Kovra Ridge, a rugged outdoor sans-serif font in four weights covering English, European languages and Vietnamese. Visitors type into a live tester, compare weights, browse the full glyph set and see it set in a dark storefront product card. Resembles a foundry font specimen page.">
+<style>
+@font-face{font-family:"Kovra Ridge";src:url("fonts/webfonts/KovraRidge-Light.woff2") format("woff2");font-weight:300}
+@font-face{font-family:"Kovra Ridge";src:url("fonts/webfonts/KovraRidge-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Kovra Ridge";src:url("fonts/webfonts/KovraRidge-Medium.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"Kovra Ridge";src:url("fonts/webfonts/KovraRidge-Bold.woff2") format("woff2");font-weight:700}
+:root{color-scheme:dark;--bg:#0B0D10;--panel:#171B21;--line:#2A3038;--mute:#8A929C;--ink:#F4F2EE;--body:#D7DBE0;--sand:#C6A664}
+:root[data-theme=light]{color-scheme:light;--bg:#F4F2EE;--panel:#E7E4DE;--line:#D7DBE0;--mute:#5d646d;--ink:#0B0D10;--body:#2A3038;--sand:#8a6d2f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--body);font:400 16px/1.6 "Kovra Ridge",Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2{color:var(--ink);font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.hero{min-height:62vh;display:grid;align-content:end;padding:48px 0 40px;position:relative;border:0}
+.hero::before{content:"";position:absolute;left:-50vw;right:-50vw;top:62%;height:2px;background:var(--sand);opacity:.9}
+.hero h1{font-size:clamp(64px,14vw,190px);letter-spacing:-.01em;position:relative}
+.hero p{font-size:clamp(18px,2vw,22px);max-width:640px;color:var(--body);margin:28px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:28px;color:var(--mute);font-size:14px}
+.facts b{display:block;color:var(--ink);font-size:28px;font-weight:500}
+.tester{display:grid;gap:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:2px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--sand);border-color:var(--sand);color:#0B0D10}
+.ctl label{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:14px}
+input[type=range]{accent-color:var(--sand);width:180px}
+button:focus-visible,input:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+#tt{color:var(--ink);font-size:96px;line-height:1.1;overflow-wrap:anywhere;padding:8px 0;min-height:1.2em}
+.weights div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.weights span{color:var(--mute);font-size:13px}
+.weights p{margin:0;color:var(--ink);font-size:clamp(30px,5vw,60px);line-height:1.1;overflow-wrap:anywhere}
+.langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 40px}
+.langs div{padding:14px 0;border-bottom:1px solid var(--line)}
+.langs span{color:var(--sand);font-size:13px;font-weight:500}
+.langs p{margin:4px 0 0;color:var(--ink);font-size:22px;line-height:1.3}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.card{background:var(--panel);border-radius:2px;padding:28px;display:grid;gap:10px;align-content:start}
+.card .tag{color:var(--mute);font-size:11px;font-weight:500;letter-spacing:.14em}
+.card h3{margin:0;color:var(--ink);font-size:28px;font-weight:700;line-height:1.15}
+.card .spec{color:var(--body);font-size:15px}
+.card .price{color:var(--ink);font-size:34px;font-weight:500}
+.card .price s{color:var(--mute);font-size:20px;margin-left:10px}
+.card .stars{color:var(--sand);font-size:18px}
+.card .stars span{color:var(--mute);font-size:14px}
+.card .buy{margin-top:8px;background:var(--sand);color:#0B0D10;font:500 15px "Kovra Ridge",sans-serif;letter-spacing:.08em;min-height:48px;border:0;border-radius:2px}
+.card ul{margin:0;padding:0;list-style:none;font-size:15px}
+.card li::before{content:"✓ ";color:var(--sand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.grid div{aspect-ratio:1;display:grid;place-items:center;font-size:32px;color:var(--ink);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid div:hover{background:var(--sand);color:#0B0D10}
+.note{color:var(--mute);font-size:14px;margin-top:16px}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--sand)}
+@media(max-width:600px){#tt{font-size:56px}.weights div{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <h1>Kovra Ridge</h1>
+  <p>A rugged outdoor sans for DiscoveryOpt. Squared curves, chisel-cut terminals and the slanted ridge cut on every ascender. Made for headlines, specs and prices across Europe and Southeast Asia.</p>
+  <div class="facts">
+    <div><b>4</b>weights 300–700</div>
+    <div><b>466</b>characters</div>
+    <div><b>14</b>languages checked</div>
+    <div><b>0123</b>tabular figures</div>
+  </div>
+</header>
+
+<section class="tester">
+  <h2>Type tester</h2>
+  <div class="ctl" id="wb"></div>
+  <div class="ctl"><label>Size <input id="sz" type="range" min="16" max="180" value="96"></label></div>
+  <div id="tt" contenteditable="true" spellcheck="false">See Beyond the Ridge</div>
+</section>
+
+<section>
+  <h2>Four weights</h2>
+  <div class="weights" id="wl"></div>
+</section>
+
+<section>
+  <h2>Set for the storefront</h2>
+  <div class="shop">
+    <article class="card">
+      <div class="tag">DIGITAL SCOPE · 02</div>
+      <h3>D-Vision Thermal 5–30×56</h3>
+      <div class="spec">56 mm · 0.1 MRAD · 640×512 sensor</div>
+      <div class="stars">★★★★★ <span>4.9 (128)</span></div>
+      <div class="price">€1.299,00 <s>€1.549,00</s></div>
+      <button class="buy" type="button">ADD TO CART →</button>
+    </article>
+    <article class="card">
+      <div class="tag">OPTICS · 01</div>
+      <h3>Ống nhòm 10×42 chống nước</h3>
+      <div class="spec">Giao hàng miễn phí · Bảo hành 5 năm</div>
+      <div class="stars">★★★★☆ <span>4.6 (57)</span></div>
+      <div class="price">7.490.000 ₫</div>
+      <ul><li>Lớp phủ đa tầng</li><li>Chống sương mù</li><li>Trả góp 0%</li></ul>
+    </article>
+    <article class="card">
+      <div class="tag">ACCESSORIES · 03</div>
+      <h3>Größe wählen — Jetzt −20 %</h3>
+      <div class="spec">Zażółć gęślą jaźń · Țară și știință · Ærø & Øresund</div>
+      <div class="price">£249.99 · 2.990 kr · ₱12,500 · ฿8,900</div>
+      <ul><li>Livraison offerte dès 49 €</li><li>Envío gratis · Spedizione gratuita</li></ul>
+    </article>
+  </div>
+  <p class="note">Product names and prices on these cards are samples.</p>
+</section>
+
+<section>
+  <h2>Languages</h2>
+  <div class="langs" id="lg"></div>
+</section>
+
+<section>
+  <h2>Character set</h2>
+  <div class="grid" id="gs"></div>
+</section>
+
+<footer>Kovra Ridge 0.100 · SIL Open Font License 1.1 · <a href="https://github.com/discoveryoptics/kovra-ridge">github.com/discoveryoptics/kovra-ridge</a></footer>
+</main>
+<script>
+{
+const CHARS = "!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~¡¢£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŉŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžſƠơƯưȘșȚțȷˆˇ˘˙˚˛˜˝μ฿ẞẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ‐‑–—‘’‚“”„†‡•…‰′″‹›⁄₫€₱№™←↑→↓↗−∞≈≠≤≥★☆✓✕";
+const W = [[300,"Light"],[400,"Regular"],[500,"Medium"],[700,"Bold"]];
+const L = [
+ ["English","Precision you can verify. The night is no longer the limit."],
+ ["Polski","Zażółć gęślą jaźń. Lornetka z powłoką wielowarstwową."],
+ ["Deutsch","Größe wählen: Fernglas für die Straße und das Gelände."],
+ ["Français","Voir au-delà : l’optique thermique, conçue pour l’œil."],
+ ["Nederlands","Ĳzersterke verrekijker, geschikt voor de Veluwe."],
+ ["Română","Vedere de noapte pentru pădure și munți, în țară."],
+ ["Italiano","Più nitidezza, più città: ottica di precisione."],
+ ["Español","¿Ves más allá? Óptica térmica para la montaña."],
+ ["Svenska","Kikare för älg, fjäll och mörka nätter."],
+ ["Dansk","Kikkert til Ærø, Øresund og den lange nat."],
+ ["Tiếng Việt","Ống nhòm quang học chất lượng cao, nhìn xa hơn."],
+ ["Bahasa Indonesia","Teropong malam untuk petualangan di alam bebas."],
+ ["Bahasa Melayu","Teleskop terma untuk pemandangan hutan hujan."],
+ ["Filipino","Binokular para sa bundok at dagat — ₱12,500."]
+];
+const $ = id => document.getElementById(id);
+const tt = $("tt");
+$("wb").innerHTML = W.map(([w,n]) => `<button type="button" data-w="${w}" aria-pressed="${w===700}">${n}</button>`).join("");
+tt.style.fontWeight = 700;
+$("wb").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  for (const x of $("wb").children) x.setAttribute("aria-pressed", x === b);
+  tt.style.fontWeight = b.dataset.w;
+});
+$("sz").addEventListener("input", e => tt.style.fontSize = e.target.value + "px");
+$("wl").innerHTML = W.map(([w,n]) => `<div><span>${n} ${w}</span><p style="font-weight:${w}">Ridge 5–30×56 Ấ</p></div>`).join("");
+$("lg").innerHTML = L.map(([n,t]) => `<div><span>${n}</span><p>${t}</p></div>`).join("");
+$("gs").innerHTML = [...CHARS].map(c => `<div title="U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")}">${c.replace(/&/,"&amp;").replace(/</,"&lt;").replace(/>/,"&gt;")}</div>`).join("");
+}
+</script>
+</body>
+</html>
