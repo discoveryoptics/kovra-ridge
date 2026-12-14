@@ -28,7 +28,7 @@ These match the Kovra weights in VI v0.7.8. Figures are tabular by default, so p
   - h and n on the right side;
   - u and d on the lower left;
   - g on the middle left (its bowl's lower-left corner);
-  - p, a, D, e and 9 on the upper right;
+  - p, a, D, P, R, e and 9 on the upper right;
   - b, 5 and 6 on the middle right (the bowl's upper-right corner).
 
   Every other character keeps normal curves. Tops and bottoms stay exactly on the x-height, cap height and baseline, and `scripts/check_alignment.py` checks this.

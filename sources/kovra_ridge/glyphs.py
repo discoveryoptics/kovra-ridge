@@ -1809,6 +1809,7 @@ TILTS = {
     "g": ("bl", 0),                     # middle left: bowl's lower-left (mid-height of the whole g)
     "p": ("tr", X),                     # upper right of the bowl
     "a": ("tr", X), "D": ("tr", H),     # upper right
+    "P": ("tr", H), "R": ("tr", H),     # upper right of the bowl
     "b": ("tr", X),                     # middle right: bowl's upper-right (mid-height of the whole b)
     "5": ("tr", H * 0.585),             # middle right: top-right of the bowl
     "6": ("tr", H * 0.60),              # middle right: top-right of the lower bowl
