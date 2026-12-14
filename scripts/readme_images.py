@@ -105,9 +105,49 @@ def worn():
     img.save(os.path.join(OUT, "worn.png"))
 
 
+def charset():
+    """Every encoded, visible character of the font, grouped and drawn in a grid."""
+    import unicodedata
+    from fontTools.ttLib import TTFont
+    cmap = TTFont(os.path.join(FONTS, "ttf", "KovraRidge-Regular.ttf")).getBestCmap()
+    chars = [chr(c) for c in sorted(cmap)
+             if unicodedata.category(chr(c))[0] not in "CZ" and unicodedata.category(chr(c)) != "Mn"]
+    misc = set("ªºµμ") | {c for c in chars if unicodedata.category(c) == "Lm"}
+    viet = set(chr(c) for c in range(0x1EA0, 0x1EFA)) | set("ƠơƯư")
+    groups = [
+        ("Uppercase", [c for c in chars if "A" <= c <= "Z"]),
+        ("Lowercase", [c for c in chars if "a" <= c <= "z"]),
+        ("Figures", [c for c in chars if "0" <= c <= "9"]),
+        ("Accented Latin · Europe", [c for c in chars if ord(c) > 0x7F and c.isalpha() and c not in viet | misc]),
+        ("Vietnamese", [c for c in chars if c in viet]),
+        ("Punctuation · currency · symbols",
+         [c for c in chars if not c.isalnum() or c in misc]),
+    ]
+    cell, cols = 132, (W - 2 * PAD) // 132
+    head = 110
+    h = PAD
+    for _, g in groups:
+        h += head + -(-len(g) // cols) * cell + 50
+    img, d = canvas(h + 40)
+    f = font("Regular", 84)
+    y = PAD - 40
+    total = sum(len(g) for _, g in groups)
+    for title, g in groups:
+        label(d, (PAD, y + 40), f"{title.upper()}  ·  {len(g)}", 34, SAND)
+        y += head
+        for i, c in enumerate(g):
+            x = PAD + (i % cols) * cell
+            yy = y + (i // cols) * cell
+            d.rectangle([x + 4, yy + 4, x + cell - 4, yy + cell - 4], fill=PANEL)
+            d.text((x + cell / 2, yy + cell * 0.56), c, font=f, fill=INK, anchor="mm")
+        y += -(-len(g) // cols) * cell + 50
+    img.save(os.path.join(OUT, "charset.png"))
+    return total
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for fn in (banner, weights, details, languages, worn):
+    for fn in (banner, weights, details, languages, worn, charset):
         fn()
     print("\n".join(sorted(os.listdir(OUT))))
 

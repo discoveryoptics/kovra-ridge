@@ -59,6 +59,12 @@ Scratches are clipped to an inset of the outline, so no stroke is ever cut throu
 - **Store symbols:** `$ € £ ¥ ₫ ₱ ฿ ¢ % # & @ − × ÷ ± ° · • … – — ‘ ’ “ ” „ ‹ › « » © ® ™ § ¶ † № ★ ☆ ✓ ✕ → ← ↑ ↓ ↗ ½ ¼ ¾ ¹ ² ³ µ`, plus no-break, narrow no-break, thin and figure spaces.
 - **Features:** class kerning (`kern`), and `locl` for Romanian/Moldavian that maps ş ţ to ș ț.
 
+## Character set
+
+Every encoded character in Kovra Ridge Regular, from basic Latin to Vietnamese stacked tones and shop symbols.
+
+<img src="docs/images/charset.png" alt="Full Kovra Ridge character set: uppercase, lowercase, figures, accented Latin, Vietnamese, punctuation, currency and symbols" width="100%">
+
 ## Web use
 
 ```css
