@@ -1806,6 +1806,7 @@ GLYPHS["º"] = dict(fn=ordinal("o.plain"), w=0, l="P", r="P", k=1.0, tab=False)
 TILTS = {
     "h": ("tr", X), "n": ("tr", X),     # right side: shoulder into the right stem
     "u": ("bl", 0), "d": ("bl", 0),     # lower left: bowl down to the baseline
+    "q": ("bl", 0),                     # lower left: bowl down to the baseline
     "g": ("bl", 0),                     # middle left: bowl's lower-left (mid-height of the whole g)
     "p": ("tr", X),                     # upper right of the bowl
     "a": ("tr", X), "D": ("tr", H),     # upper right

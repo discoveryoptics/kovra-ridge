@@ -25,7 +25,7 @@ from kovra_ridge.glyphs import FIG_W, GLYPHS, TILT_CUT, TILTS  # noqa: E402
 from kovra_ridge.metrics import ASC, DESC, H, UPM, WEIGHTS, X  # noqa: E402
 
 FAMILY = "Kovra Ridge"
-VERSION = "0.100"
+VERSION = "1.000"
 VENDOR = "DSCO"
 COPYRIGHT = "Copyright 2026 The Kovra Ridge Project Authors (https://github.com/discoveryoptics/kovra-ridge)"
 LICENSE = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
